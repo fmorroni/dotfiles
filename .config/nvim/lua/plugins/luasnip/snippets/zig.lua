@@ -74,7 +74,7 @@ M[6] = ls.s(
         ls.t(""),
         ls.fmt(": ({}) ", { ls.i(1, "update-expr") }),
         ls.fmt("|{}| ", { ls.i(1, "capture") }),
-        ls.fmt("|{}| : ({}) ", { ls.i(1, "capture"), ls.i(1, "update-expr") }),
+        ls.fmt("|{}| : ({}) ", { ls.i(1, "capture"), ls.i(2, "update-expr") }),
       }),
       body = ls.i(3),
     }
