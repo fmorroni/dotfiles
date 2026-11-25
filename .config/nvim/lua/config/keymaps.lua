@@ -28,26 +28,31 @@ map("n", "<leader>Th", function()
   vim.notify(vim.inspect(result))
 end, { desc = "Show capture groups at cursor" })
 
-local yank_paht_line = function(expand_str)
+local yank_path_line = function(expand_str)
   local path = vim.fn.expand(expand_str)
-  local line = vim.fn.line(".")
-  local result = path .. ":" .. line
+  local s, e = vim.fn.line("v"), vim.fn.line(".")
+  if s > e then
+    s, e = e, s
+  end
+  local lines = s == e and tostring(s) or (s .. "-" .. e)
+  local result = path .. ":" .. lines
   vim.fn.setreg("+", result)
-  vim.notify(('Yanked "%s"'):format(result, vim.log.levels.INFO))
+  vim.notify(('Yanked "%s"'):format(result), vim.log.levels.INFO)
+  vim.cmd("normal! " .. vim.keycode("<Esc>"))
 end
 
 -- Copy path with line number to clipboard
 map(
-  "n",
+  { "n", "x" },
   "<leader>yp",
-  function() yank_paht_line("%:.") end,
-  { desc = "Copy `<relative path>:<line>` to clipboard" }
+  function() yank_path_line("%:.") end,
+  { desc = "Copy `<relative path>:<line[-line]>` to clipboard" }
 )
 map(
-  "n",
+  { "n", "x" },
   "<leader>Yp",
-  function() yank_paht_line("%") end,
-  { desc = "Copy `<absolute path>:<line>` to clipboard" }
+  function() yank_path_line("%") end,
+  { desc = "Copy `<absolute path>:<line[-line]>` to clipboard" }
 )
 
 -- Window resizing
