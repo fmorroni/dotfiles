@@ -37,7 +37,14 @@ local yank_path_line = function(expand_str)
   local lines = s == e and tostring(s) or (s .. "-" .. e)
   local result = path .. ":" .. lines
   vim.fn.setreg("+", result)
-  vim.notify(('Yanked "%s"'):format(result), vim.log.levels.INFO)
+  if vim.bo.modified then
+    vim.notify(
+      ('Yanked "%s"\nBuffer has unsaved changes, line numbers may not match the file on disk'):format(result),
+      vim.log.levels.WARN
+    )
+  else
+    vim.notify(('Yanked "%s"'):format(result), vim.log.levels.INFO)
+  end
   vim.cmd("normal! " .. vim.keycode("<Esc>"))
 end
 
