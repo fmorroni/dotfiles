@@ -58,7 +58,7 @@ map(
 map(
   { "n", "x" },
   "<leader>Yp",
-  function() yank_path_line("%") end,
+  function() yank_path_line("%:p") end,
   { desc = "Copy `<absolute path>:<line[-line]>` to clipboard" }
 )
 
