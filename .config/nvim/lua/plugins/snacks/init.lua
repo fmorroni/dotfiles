@@ -42,8 +42,25 @@ return {
       },
       {
         "<leader>gD",
-        function() Snacks.picker.resume({ source = "git_diff_origin" }) end,
-        desc = "Git Diff (origin)",
+        function() require("plugins.snacks.pickers.sources.git_diff_origin.base").resume() end,
+        desc = "Git Diff (review base)",
+      },
+      {
+        "<leader>gB",
+        function() require("plugins.snacks.pickers.sources.git_diff_origin.base").pick() end,
+        mode = { "n", "x" },
+        desc = "Git Diff (pick review base)",
+      },
+      {
+        "<leader>go",
+        function() Snacks.gitbrowse() end,
+        mode = { "n", "x" },
+        desc = "Git Browse (open)",
+      },
+      {
+        "<leader>gX",
+        function() require("plugins.snacks.pickers.sources.git_diff_origin.base").reset() end,
+        desc = "Git Diff (reset review base to origin)",
       },
       {
         "<leader>gd",

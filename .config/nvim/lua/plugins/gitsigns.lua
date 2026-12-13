@@ -24,9 +24,11 @@ return {
         end, "Diff This (HEAD~1)")
 
         map("n", "<leader>ghD", function()
+          local base = require("plugins.snacks.pickers.sources.git_diff_origin.base").merge_base()
+          if not base then return end
           vim.cmd.diffoff({ bang = true })
-          gs.diffthis("origin/HEAD")
-        end, "Diff This (origin)")
+          gs.diffthis(base)
+        end, "Diff This (review base)")
       end
     end,
   },
